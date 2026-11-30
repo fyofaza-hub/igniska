@@ -1,0 +1,8 @@
+node_modules/
+.next/
+dist/
+coverage/
+*.db-wal
+*.db-shm
+*.db-journal
+.DS_Store

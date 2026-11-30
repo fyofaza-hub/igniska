@@ -1,0 +1,45 @@
+{
+  "name": "kah-back",
+  "version": "0.1.0",
+  "private": true,
+  "overrides": {
+    "effect": "3.22.5"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "tsx --test tests/*.test.ts && vitest run",
+    "test:multiplayer": "vitest run",
+    "test:load": "tsx scripts/load-test.ts",
+    "db:push": "prisma db push",
+    "db:generate": "prisma generate",
+    "validate:questions": "tsx prisma/validate-questions.ts",
+    "db:seed": "prisma db seed",
+    "typecheck:scripts": "tsc -p tsconfig.scripts.json"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.7.5",
+    "socket.io": "^4.8.4",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.5",
+    "@types/node": "^24.0.0",
+    "prisma": "7.10.1",
+    "socket.io-client": "^4.8.4",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}
